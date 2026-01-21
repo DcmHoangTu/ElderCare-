@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Nền hình tròn -->
+    <path
+        android:fillColor="#FF6200EE"
+        android:pathData="M12,2
+                          A10,10 0 1,1 11.999,2
+                          z" />
+
+    <!-- Dấu chấm than: thân -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,6
+                          H13
+                          V14
+                          H11
+                          Z" />
+
+    <!-- Dấu chấm than: chấm -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,16
+                          H13
+                          V18
+                          H11
+                          Z" />
+</vector>

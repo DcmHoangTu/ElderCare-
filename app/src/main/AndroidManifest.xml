@@ -15,39 +15,44 @@
     <application
         android:allowBackup="true"
         android:label="ElderCare"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Material3.DayNight.NoActionBar"
         android:usesCleartextTraffic="true">
 
+        <!-- MainActivity: hiện chưa dùng, chỉ khai báo bình thường -->
+        <activity android:name=".MainActivity" />
 
-    <!-- Launcher (Android 12+ bắt buộc exported=true khi có intent-filter) -->
-    <activity
-        android:name=".MainActivity"
-        android:exported="true">
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
-    </activity>
+        <!-- HomeActivity là màn hình khởi động -->
+        <activity
+            android:name=".ui.activity.HomeActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
-    <!-- Các màn còn lại (không có intent-filter → không cần exported) -->
-    <activity android:name=".ui.auth.LoginActivity" />
-    <activity android:name=".ui.home.HomeActivity" />
-    <activity android:name=".ui.device.LiveViewActivity" />
-    <activity android:name=".ui.device.AddDeviceActivity" />
-    <activity android:name=".ui.alerts.AlertsActivity" />
+        <!-- Các màn hình còn lại -->
+        <activity android:name=".ui.activity.LoginActivity" />
+        <activity android:name=".ui.activity.LiveViewActivity" />
+        <activity android:name=".ui.activity.AddDeviceActivity" />
+        <activity android:name=".ui.activity.SensorsActivity" />
+        <activity android:name=".ui.activity.CamerasActivity" />
+        <activity android:name=".ui.activity.ReportsActivity" />
+        <activity android:name=".ui.activity.ProfileActivity" />
+        <activity android:name=".ui.activity.AddEmergencyContactActivity"/>
+        <activity android:name=".ui.activity.AddMedicationReminderActivity"/>
 
-    <!-- Nếu CHƯA cấu hình Firebase/FCM thì ĐỪNG khai báo service này
-    <service
-        android:name=".push.FcmService"
-        android:exported="false">
-        <intent-filter>
-            <action android:name="com.google.firebase.MESSAGING_EVENT" />
-        </intent-filter>
-    </service>
-    -->
+        <!-- Service FCM – tạm thời tắt vì chưa cấu hình Firebase
+        <service
+            android:name=".push.FcmService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        -->
 
-</application>
-    </manifest>
+    </application>
+
+</manifest>

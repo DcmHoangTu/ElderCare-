@@ -13,7 +13,6 @@ public class MqttClientManager {
     public MqttClientManager(Context ctx, String serverUri, String clientId) {
         client = new MqttAndroidClient(ctx, serverUri, clientId);
     }
-
     public void connectAndSubscribe(String deviceId, AlertListener listener) {
         MqttConnectOptions opt = new MqttConnectOptions();
         opt.setCleanSession(true);
@@ -37,7 +36,6 @@ public class MqttClientManager {
             });
         } catch (Exception ignored) { }
     }
-
     public void disconnect() {
         try { client.disconnect(); } catch (Exception ignored) { }
     }

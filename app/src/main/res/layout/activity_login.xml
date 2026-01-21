@@ -82,7 +82,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Email Address"
-                    app:startIconDrawable="@drawable/ic_email_24">
+                    app:startIconDrawable="@drawable/outline_attach_email_24">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtEmail"
@@ -97,7 +97,7 @@
                     android:layout_height="wrap_content"
                     android:hint="Password"
                     app:endIconMode="password_toggle"
-                    app:startIconDrawable="@drawable/ic_lock_24">
+                    app:startIconDrawable="@drawable/ic_lock">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtPassword"

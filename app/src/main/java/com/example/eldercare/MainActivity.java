@@ -6,8 +6,8 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.eldercare.core.SessionManager;
-import com.example.eldercare.ui.auth.LoginActivity;
-import com.example.eldercare.ui.home.HomeActivity;
+import com.example.eldercare.ui.activity.LoginActivity;
+import com.example.eldercare.ui.activity.HomeActivity;
 
 public class MainActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle savedInstanceState) {

@@ -1,13 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000">
 
-    <!-- LƯU Ý: dùng androidx.media3.ui.PlayerView (KHÔNG phải com.google.android.exoplayer2...) -->
-    <androidx.media3.ui.PlayerView
-        android:id="@+id/playerView"
+    <!-- LAYER CHÍNH – chứa các view chồng lên nhau -->
+    <FrameLayout
+        android:id="@+id/liveContainer"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:keepScreenOn="true" />
-</FrameLayout>
+        android:layout_height="match_parent">
+
+        <!-- 1) MjpegStreamView – nguồn live chính -->
+        <com.example.eldercare.ui.activity.MjpegStreamView
+            android:id="@+id/fullLiveStream"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#000000"
+            android:keepScreenOn="true" />
+
+        <!-- 2) ImageView – fallback nếu custom view lỗi -->
+        <ImageView
+            android:id="@+id/imgLive"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+        <!-- để GONE vì chúng ta ưu tiên MjpegStreamView -->
+
+        <!-- 3) Loading indicator (hiện khi đang connect stream) -->
+        <ProgressBar
+            android:id="@+id/progressLoading"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <!-- 4) Text trạng thái / lỗi nhỏ ở dưới -->
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:text=""
+            android:visibility="gone" />
+
+        <!-- 5) Nút Back đơn giản (tuỳ chọn) -->
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_margin="12dp"
+            android:layout_gravity="top|start"
+            android:background="@android:color/transparent"
+            android:padding="8dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="#FFFFFF" />
+
+    </FrameLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
