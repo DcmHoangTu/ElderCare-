@@ -13,8 +13,6 @@
         //String body = (message.getNotification() != null) ? message.getNotification().getBody() : message.getData().toString();
         //NotificationHelper.show(this, title, body);
     //}
-
-
     //@Override
     //public void onNewToken(@NonNull String token) {
       //
